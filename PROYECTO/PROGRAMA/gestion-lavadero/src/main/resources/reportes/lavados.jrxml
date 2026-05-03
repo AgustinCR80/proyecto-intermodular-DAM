@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+    http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="lavados_report"
+              pageWidth="842" pageHeight="595"
+              orientation="Landscape"
+              columnWidth="802"
+              leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+
+    <!-- ===== FIELDS ===== -->
+    <field name="id" class="java.lang.Integer"/>
+    <field name="clienteNombre" class="java.lang.String"/>
+    <field name="cisternaMatricula" class="java.lang.String"/>
+    <field name="recetaNombre" class="java.lang.String"/>
+    <field name="usuarioNombre" class="java.lang.String"/>
+    <field name="fechaInicio" class="java.time.LocalDateTime"/>
+    <field name="precio" class="java.math.BigDecimal"/>
+    <field name="observaciones" class="java.lang.String"/>
+
+    <!-- ===== TITLE ===== -->
+    <title>
+        <band height="50">
+            <staticText>
+                <reportElement x="0" y="10" width="802" height="30"/>
+                <textElement textAlignment="Center">
+                    <font size="18" isBold="true"/>
+                </textElement>
+                <text><![CDATA[LISTADO DE LAVADOS]]></text>
+            </staticText>
+        </band>
+    </title>
+
+    <!-- ===== HEADER ===== -->
+    <columnHeader>
+        <band height="25">
+
+            <staticText>
+                <reportElement x="0" y="0" width="40" height="25" backcolor="#E0E0E0" mode="Opaque"/>
+                <text><![CDATA[ID]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="40" y="0" width="120" height="25" backcolor="#E0E0E0" mode="Opaque"/>
+                <text><![CDATA[Cliente]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="160" y="0" width="100" height="25" backcolor="#E0E0E0" mode="Opaque"/>
+                <text><![CDATA[Cisterna]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="260" y="0" width="120" height="25" backcolor="#E0E0E0" mode="Opaque"/>
+                <text><![CDATA[Receta]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="380" y="0" width="100" height="25" backcolor="#E0E0E0" mode="Opaque"/>
+                <text><![CDATA[Usuario]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="480" y="0" width="100" height="25" backcolor="#E0E0E0" mode="Opaque"/>
+                <text><![CDATA[Fecha]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="580" y="0" width="80" height="25" backcolor="#E0E0E0" mode="Opaque"/>
+                <text><![CDATA[Precio]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="660" y="0" width="142" height="25" backcolor="#E0E0E0" mode="Opaque"/>
+                <text><![CDATA[Observaciones]]></text>
+            </staticText>
+
+        </band>
+    </columnHeader>
+
+    <!-- ===== DETAIL ===== -->
+    <detail>
+        <band height="20">
+
+            <textField>
+                <reportElement x="0" y="0" width="40" height="20"/>
+                <textFieldExpression><![CDATA[$F{id}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="40" y="0" width="120" height="20"/>
+                <textFieldExpression><![CDATA[$F{clienteNombre}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="160" y="0" width="100" height="20"/>
+                <textFieldExpression><![CDATA[$F{cisternaMatricula}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="260" y="0" width="120" height="20"/>
+                <textFieldExpression><![CDATA[$F{recetaNombre}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="380" y="0" width="100" height="20"/>
+                <textFieldExpression><![CDATA[$F{usuarioNombre}]]></textFieldExpression>
+            </textField>
+
+            <!-- FECHA SEGURA -->
+            <textField>
+                <reportElement x="480" y="0" width="100" height="20"/>
+                <textFieldExpression><![CDATA[
+                    $F{fechaInicio} != null ?
+                    java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy").format($F{fechaInicio})
+                    : ""
+                ]]></textFieldExpression>
+            </textField>
+
+            <!-- PRECIO (sin tocar alineación) -->
+            <textField pattern="#,##0.00">
+                <reportElement x="580" y="0" width="80" height="20"/>
+                <textFieldExpression><![CDATA[$F{precio}]]></textFieldExpression>
+            </textField>
+
+            <!-- OBSERVACIONES sin corte -->
+            <textField isStretchWithOverflow="true">
+                <reportElement x="660" y="0" width="142" height="20"/>
+                <textFieldExpression><![CDATA[$F{observaciones}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </detail>
+
+</jasperReport>

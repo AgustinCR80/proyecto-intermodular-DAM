@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" maxWidth="Infinity" spacing="10"
+      style="-fx-padding: 0 0 0 150;" VBox.vgrow="ALWAYS"
+      xmlns="http://javafx.com/javafx/23"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.lavadero.controller.lavados.FooterController">
+
+   <!-- FILA 1: BOTONES -->
+   <HBox alignment="CENTER_LEFT" spacing="10">
+      <Button fx:id="btnInsertar" onAction="#insertar" text="NUEVO" />
+      <Button fx:id="btnActualizar" onAction="#actualizar" text="EDITAR" />
+      <Button fx:id="btnEliminar" onAction="#eliminar" text="ELIMINAR" />
+      <Button fx:id="btnListar" onAction="#listarTodos" text="MOSTRAR TODOS" />
+      <Button fx:id="btnLimpiar" onAction="#limpiar" text="LIMPIAR" />
+      <Button fx:id="btnExportar" onAction="#exportarTabla" text="EXPORTAR TABLA" />
+   </HBox>
+
+   <!-- FILA 2: MENSAJE -->
+   <Label fx:id="lblMensaje" style="-fx-font-weight: bold; -fx-font-size: 14px;" textAlignment="CENTER" />
+</VBox>

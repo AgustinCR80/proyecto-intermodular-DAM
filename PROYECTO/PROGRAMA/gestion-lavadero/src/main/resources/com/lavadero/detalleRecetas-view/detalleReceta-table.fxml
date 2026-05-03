@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+
+<?import javafx.scene.layout.VBox?>
+<VBox spacing="10" VBox.vgrow="ALWAYS" maxWidth="Infinity"
+      xmlns="http://javafx.com/javafx/23"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.lavadero.controller.detalleRecetas.TableController" >
+
+    <TableView fx:id="tablaDetalleRecetas" VBox.vgrow="ALWAYS"  maxWidth="Infinity" >
+
+        <columns>
+            <TableColumn text="Receta" fx:id="colReceta"/>
+            <TableColumn text="Producto" fx:id="colProducto"/>
+            <TableColumn text="Cantidad" fx:id="colCantidad"/>
+            <TableColumn text="Precio (€)" fx:id="colPrecio"/>
+            <TableColumn text="Coste Detalle (€)" fx:id="colCoste"/>
+        </columns>
+
+    </TableView>
+
+</VBox>

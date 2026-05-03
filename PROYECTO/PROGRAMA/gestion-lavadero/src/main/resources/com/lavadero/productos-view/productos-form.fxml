@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox maxWidth="Infinity" spacing="20" VBox.vgrow="ALWAYS"
+      xmlns="http://javafx.com/javafx/23"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.lavadero.controller.productos.FormController">
+
+<!-- FILTROS -->
+
+<VBox spacing="15" style="-fx-border-color: #ccc; -fx-padding: 15;">
+
+    <Label text="FILTROS DE BÚSQUEDA">
+        <font>
+            <Font size="16" />
+        </font>
+    </Label>
+
+    <GridPane hgap="20" maxWidth="Infinity" vgap="10">
+
+        <!-- FILA 1 -->
+        <Label text="Producto:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="txtFiltroNombre" promptText="Nombre" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Estado:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <ComboBox fx:id="cbEstadoFiltro" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+        <!-- BOTÓN -->
+        <Button onAction="#filtrarEstado" text="BUSCAR" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+         <Button onAction="#filtrarTexto" text="BUSCAR" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+         <Label GridPane.columnIndex="1" />
+         <columnConstraints>
+            <ColumnConstraints maxWidth="59.0" minWidth="57.0" prefWidth="59.0" />
+            <ColumnConstraints maxWidth="180.0" minWidth="167.0" prefWidth="180.0" />
+            <ColumnConstraints maxWidth="169.0" minWidth="161.0" prefWidth="161.0" />
+            <ColumnConstraints />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
+    </GridPane>
+</VBox>
+
+<!-- DATOS DEL CLIENTE -->
+
+<VBox spacing="15" style="-fx-border-color: #ccc; -fx-padding: 15;">
+
+    <Label text="DATOS DEL PRODUCTO">
+        <font>
+            <Font size="16" />
+        </font>
+    </Label>
+
+    <GridPane hgap="20" maxWidth="Infinity" vgap="10">
+
+        <Label text="Nombre" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+        <Label text="Precio" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+        <TextField fx:id="txtPrecio" prefHeight="25.0" prefWidth="128.0" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+         <columnConstraints>
+            <ColumnConstraints maxWidth="56.0" minWidth="55.0" prefWidth="56.0" />
+            <ColumnConstraints maxWidth="209.0" minWidth="154.0" prefWidth="204.0" />
+            <ColumnConstraints maxWidth="81.0" minWidth="31.0" prefWidth="37.0" />
+            <ColumnConstraints maxWidth="144.0" minWidth="79.0" prefWidth="98.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
+
+    </GridPane>
+      <GridPane prefHeight="31.0" prefWidth="405.0">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="75.0" minWidth="10.0" prefWidth="67.0" />
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="380.0" minWidth="10.0" prefWidth="393.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+   
+           <Label text="Descripción" />
+           <TextField fx:id="txtDescripcion" prefHeight="25.0" prefWidth="395.0" GridPane.columnIndex="1" />
+         </children>
+      </GridPane>
+</VBox>
+
+</VBox>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<StackPane xmlns="http://javafx.com/javafx/23"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.lavadero.controller.LoginController"
+           prefWidth="Infinity" prefHeight="Infinity">
+
+   <VBox alignment="CENTER" spacing="15">
+
+      <Label text="LOGIN LAVADERO">
+         <font>
+            <Font name="System Bold" size="18.0" />
+         </font>
+      </Label>
+
+      <TextField fx:id="txtUsername" maxWidth="200" promptText="Usuario" />
+      <PasswordField fx:id="txtPassword" maxWidth="200" promptText="Contraseña" />
+
+      <Button defaultButton="true" onAction="#handleLogin" text="Entrar" />
+
+      <Label fx:id="lblMensaje" prefHeight="17.0" prefWidth="350.0" textFill="red" alignment="CENTER" />
+
+   </VBox>
+
+</StackPane>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefWidth="Infinity" prefHeight="Infinity"
+            fx:id="root" xmlns="http://javafx.com/javafx/23"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.lavadero.controller.MainController">
+
+    <!-- HEADER -->
+    <top>
+        <HBox alignment="CENTER" spacing="20" style="-fx-border-color: black; -fx-border-width: 0 0 2 0;">
+            <padding>
+                <Insets bottom="10" left="20" right="20" top="10" />
+            </padding>
+
+            <!-- Botón menú para el desplegable de la izquierda-->
+            <Button fx:id="btnMenu" alignment="BOTTOM_LEFT" onAction="#toggleMenu" text="☰">
+            <HBox.margin>
+               <Insets bottom="-25.0" left="-10.0" />
+            </HBox.margin></Button>
+
+            <!-- Espaciador que hace de separador -->
+            <Region HBox.hgrow="ALWAYS" />
+
+            <!-- Título centrado -->
+            <Label style="-fx-font-size: 26px;" text="GESTIÓN LAVADERO" />
+
+            <!-- Espaciador que hace de separador -->
+            <Region HBox.hgrow="ALWAYS">
+            <HBox.margin>
+               <Insets />
+            </HBox.margin></Region>
+
+            <!-- Usuario y botón cerrar sesión -->
+            <VBox alignment="CENTER" spacing="5">
+                <Label fx:id="lblBienvenida" />
+                <Button onAction="#handleLogout" text="LOGOUT" />
+            </VBox>
+        </HBox>
+    </top>
+
+    <!-- Parte central -->
+    <center>
+        <VBox fx:id="centerArea" alignment="CENTER" spacing="30"
+              VBox.vgrow="ALWAYS" maxWidth="600" style="-fx-padding: 20 0 0 0;" >
+
+            <!-- Título menú -->
+            <Label prefHeight="25.0" prefWidth="180.0" style="-fx-font-size: 20px;" text="MENU APLICACIÓN">
+            <font>
+               <Font size="18.0" />
+            </font>
+            <VBox.margin>
+               <Insets left="10.0" />
+            </VBox.margin></Label>
+
+            <!-- Grid de botones -->
+            <GridPane alignment="CENTER" hgap="40.0" vgap="30">
+
+                <!-- FILA 1 -->
+                <Button onAction="#irClientes" prefHeight="50" prefWidth="180" text="CLIENTES" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <Button onAction="#irCisternas" prefHeight="50" prefWidth="180" text="CISTERNAS" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <!-- FILA 2 -->
+                <Button onAction="#irUsuarios" prefHeight="50" prefWidth="180" text="USUARIOS" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <Button onAction="#irLavados" prefHeight="50" prefWidth="180" text="LAVADOS" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <!-- FILA 3 -->
+                <Button onAction="#irRecetas" prefHeight="50" prefWidth="180" text="RECETAS" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <Button onAction="#irProductos" prefHeight="50" prefWidth="180" text="PRODUCTOS" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                <!-- FILA 4 -->
+                <Button onAction="#irDetalleReceta" prefHeight="50" prefWidth="180" text="DETALLE RECETA" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+
+            <columnConstraints>
+               <ColumnConstraints />
+               <ColumnConstraints />
+            </columnConstraints>
+            <rowConstraints>
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+            </rowConstraints>
+            <VBox.margin>
+               <Insets left="10.0" />
+            </VBox.margin>
+            </GridPane>
+        </VBox>
+    </center>
+
+    <!-- Menu desplegable -->
+    <left>
+        <VBox fx:id="leftMenu" prefWidth="109.0" spacing="10" style="-fx-background-color: #f2f2f2;"> <!-- fondo general de la app -->
+
+            <!-- Bloque de botones con fondo gris -->
+            <VBox spacing="10" style="-fx-background-color: #aab7b8;"
+                  alignment="TOP_CENTER">
+
+                <padding>
+                    <Insets top="10" bottom="10" />
+                </padding>
+
+                <Button onAction="#irClientes" prefHeight="25" prefWidth="85" text="CLIENTES" />
+                <Button onAction="#irCisternas" prefHeight="25" prefWidth="85" text="CISTERNAS" />
+                <Button onAction="#irUsuarios" prefHeight="25" prefWidth="85" text="USUARIOS" />
+                <Button onAction="#irLavados" prefHeight="25" prefWidth="85" text="LAVADOS" />
+                <Button onAction="#irRecetas" prefHeight="25" prefWidth="85" text="RECETAS" />
+                <Button onAction="#irProductos" prefHeight="25" prefWidth="85" text="PRODUCTOS" />
+                <Button onAction="#irDetalleReceta" prefHeight="40" prefWidth="85" text="DETALLE&#10;RECETA" textAlignment="CENTER" />
+                <cursor>
+                    <Cursor fx:constant="HAND" />
+                </cursor>
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- Tabla de resultados Table -->
+    <right>
+        <ScrollPane fx:id="rightContainer" fitToHeight="true" fitToWidth="true">
+            <content>
+                <VBox fx:id="rightArea" VBox.vgrow="ALWAYS" maxWidth="Infinity" />
+            </content>
+        </ScrollPane>
+    </right>
+
+    <!-- Footer -->
+    <bottom>
+        <VBox fx:id="bottomArea" prefHeight="80.0" />
+    </bottom>
+
+</BorderPane>

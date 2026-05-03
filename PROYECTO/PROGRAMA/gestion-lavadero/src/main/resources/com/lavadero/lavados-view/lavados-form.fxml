@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox maxWidth="Infinity" spacing="20" VBox.vgrow="ALWAYS"
+      xmlns="http://javafx.com/javafx/23"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.lavadero.controller.lavados.FormController">
+
+<!-- FILTROS -->
+
+<VBox spacing="15" style="-fx-border-color: #ccc; -fx-padding: 15;">
+
+    <Label text="FILTROS DE BÚSQUEDA">
+        <font>
+            <Font size="16" />
+        </font>
+    </Label>
+
+    <GridPane hgap="20" maxWidth="Infinity" vgap="10">
+
+        <!-- FILA 1 -->
+        <Label text="Matrícula" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="txtFiltroMatricula" promptText="Matrícula" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Usuario" GridPane.rowIndex="6" />
+        <ComboBox fx:id="cbFiltroUsuario" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+
+        <!-- FILA 2 -->
+        <Label text="Fecha:" GridPane.rowIndex="8" />
+        <DatePicker fx:id="dpFechaDesde" promptText="Desde: DD/MM/AAAA" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+        <DatePicker fx:id="dpFechaHasta" promptText="Hasta: DD/MM/AAAA" GridPane.columnIndex="2" GridPane.rowIndex="9" />
+
+        <!-- BOTÓN -->
+        <Button onAction="#filtrarUsuario" text="BUSCAR" GridPane.columnIndex="2" GridPane.rowIndex="7" />
+         <Button onAction="#filtrarFecha" text="BUSCAR" GridPane.columnIndex="3" GridPane.rowIndex="9" />
+         <Button onAction="#filtrarMatricula" text="BUSCAR" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+         <Label GridPane.columnIndex="1" />
+         <Label text="Cliente" GridPane.rowIndex="2" />
+         <Button onAction="#filtrarCliente" text="BUSCAR" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+         <TextField fx:id="txtFiltroCliente" promptText="Nombre" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+         <Label text="Receta" GridPane.rowIndex="4" />
+         <ComboBox fx:id="cbFiltroReceta" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+         <Button onAction="#filtrarReceta" text="BUSCAR" GridPane.columnIndex="2" GridPane.rowIndex="5" />
+         <columnConstraints>
+            <ColumnConstraints />
+            <ColumnConstraints />
+            <ColumnConstraints />
+            <ColumnConstraints />
+         </columnConstraints>
+        <rowConstraints>
+            <RowConstraints prefHeight="20.0" />
+            <RowConstraints prefHeight="20.0" />
+            <RowConstraints prefHeight="20.0" />
+            <RowConstraints prefHeight="20.0" />
+            <RowConstraints minHeight="10.0" prefHeight="20.0" />
+            <RowConstraints minHeight="10.0" prefHeight="20.0" />
+            <RowConstraints prefHeight="20.0" />
+            <RowConstraints prefHeight="20.0" />
+            <RowConstraints prefHeight="20.0" />
+            <RowConstraints prefHeight="20.0" />
+        </rowConstraints>
+    </GridPane>
+</VBox>
+
+<!-- DATOS DEL CLIENTE -->
+
+<VBox spacing="15" style="-fx-border-color: #ccc; -fx-padding: 15;">
+
+    <Label text="DATOS DEL LAVADO">
+        <font>
+            <Font size="16" />
+        </font>
+    </Label>
+
+    <GridPane hgap="20" maxWidth="Infinity" vgap="10">
+
+        <!-- IZQUIERDA -->
+        <Label text="Receta" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+
+        <Label text="Matrícula" GridPane.columnIndex="2" />
+
+        <!-- DERECHA -->
+        <Label text="Usuario" GridPane.columnIndex="4" />
+         <ComboBox fx:id="cbDatosReceta" GridPane.columnIndex="1" />
+         <ComboBox fx:id="cbDatosMatricula" GridPane.columnIndex="3" />
+         <TextField fx:id="txtDatosUsuario" promptText="Usuario" GridPane.columnIndex="5" />
+         <columnConstraints>
+            <ColumnConstraints maxWidth="56.0" minWidth="50.0" prefWidth="54.0" />
+            <ColumnConstraints maxWidth="209.0" minWidth="130.0" prefWidth="130.0" />
+            <ColumnConstraints maxWidth="56.0" minWidth="50.0" prefWidth="54.0" />
+            <ColumnConstraints maxWidth="209.0" minWidth="130.0" prefWidth="130.0" />
+            <ColumnConstraints maxWidth="56.0" minWidth="50.0" prefWidth="54.0" />
+            <ColumnConstraints maxWidth="209.0" minWidth="130.0" prefWidth="130.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints />
+         </rowConstraints>
+
+    </GridPane>
+      <GridPane>
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="343.0" minWidth="10.0" prefWidth="113.0" />
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="609.0" minWidth="10.0" prefWidth="582.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <Label text="Observaciones" />
+            <TextField fx:id="txtObservaciones" prefHeight="25.0" prefWidth="457.0" GridPane.columnIndex="1" />
+         </children>
+      </GridPane>
+</VBox>
+
+</VBox>

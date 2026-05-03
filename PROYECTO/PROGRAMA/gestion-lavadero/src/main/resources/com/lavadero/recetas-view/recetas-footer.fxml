@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="10" maxWidth="Infinity" VBox.vgrow="ALWAYS"
+      style="-fx-padding: 0 0 0 150;"
+      xmlns="http://javafx.com/javafx/23"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.lavadero.controller.recetas.FooterController">
+
+   <!-- FILA 1: BOTONES -->
+   <HBox spacing="10" alignment="CENTER_LEFT">
+      <Button fx:id="btnInsertar" onAction="#insertar" text="INSERTAR" />
+      <Button fx:id="btnActualizar" onAction="#actualizar" text="ACTUALIZAR" />
+      <Button fx:id="btnBaja" onAction="#darBaja" text="BAJA" />
+      <Button fx:id="btnAlta" onAction="#darAlta" text="ALTA" />
+      <Button fx:id="btnEliminar" onAction="#eliminar" text="ELIMINAR" />
+      <Button fx:id="btnLimpiar" onAction="#limpiar" text="LIMPIAR" />
+      <Button fx:id="btnExportar" onAction="#exportarTabla" text="EXPORTAR TABLA" />
+   </HBox>
+
+   <!-- FILA 2: MENSAJE -->
+   <Label fx:id="lblMensaje" textAlignment="CENTER"
+          style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+</VBox>

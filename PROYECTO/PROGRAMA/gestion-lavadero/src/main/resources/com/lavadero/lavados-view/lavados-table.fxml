@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+
+<?import javafx.scene.layout.VBox?>
+<VBox spacing="10" VBox.vgrow="ALWAYS" maxWidth="Infinity"
+      xmlns="http://javafx.com/javafx/23"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.lavadero.controller.lavados.TableController" >
+
+    <TableView fx:id="tablaLavados" VBox.vgrow="ALWAYS"  maxWidth="Infinity" >
+
+        <columns>
+            <TableColumn fx:id="colId" text="ID"/>
+            <TableColumn fx:id="colCliente" text="Cliente"/>
+            <TableColumn fx:id="colCisterna" text="Cisterna"/>
+            <TableColumn fx:id="colReceta" text="Receta"/>
+            <TableColumn fx:id="colUsuario" text="Usuario"/>
+            <TableColumn fx:id="colFecha" text="Fecha"/>
+            <TableColumn fx:id="colPrecio" text="Precio (€)"/>
+            <TableColumn fx:id="colObservaciones" text="Observaciones"/>
+        </columns>
+
+    </TableView>
+
+</VBox>

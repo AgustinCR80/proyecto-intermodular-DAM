@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox maxWidth="Infinity" spacing="20" VBox.vgrow="ALWAYS"
+      xmlns="http://javafx.com/javafx/23"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.lavadero.controller.clientes.FormController">
+
+<!-- FILTROS -->
+
+<VBox spacing="15" style="-fx-border-color: #ccc; -fx-padding: 15;">
+
+    <Label text="FILTROS DE BÚSQUEDA">
+        <font>
+            <Font size="16" />
+        </font>
+    </Label>
+
+    <GridPane hgap="20" maxWidth="Infinity" vgap="10">
+
+        <!-- FILA 1 -->
+        <Label text="Texto:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="txtFiltroNombre" promptText="Nom., Dni., Tel., Email, Direc." GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Estado:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <ComboBox fx:id="cbEstadoFiltro" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+        <!-- FILA 2 -->
+        <Label text="Fecha:" GridPane.rowIndex="4" />
+        <DatePicker fx:id="dpFechaDesde" promptText="Desde: DD/MM/AAAA" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+        <DatePicker fx:id="dpFechaHasta" promptText="Hasta: DD/MM/AAAA" GridPane.columnIndex="2" GridPane.rowIndex="5" />
+
+        <!-- BOTÓN -->
+        <Button onAction="#filtrarEstado" text="BUSCAR" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+         <Button onAction="#filtrarFecha" text="BUSCAR" GridPane.columnIndex="3" GridPane.rowIndex="5" />
+         <Button onAction="#filtrarTexto" text="BUSCAR" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+         <Label GridPane.columnIndex="1" />
+         <columnConstraints>
+            <ColumnConstraints />
+            <ColumnConstraints />
+            <ColumnConstraints />
+            <ColumnConstraints />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" />
+         </rowConstraints>
+    </GridPane>
+</VBox>
+
+<!-- DATOS DEL CLIENTE -->
+
+<VBox spacing="15" style="-fx-border-color: #ccc; -fx-padding: 15;">
+
+    <Label text="DATOS DEL CLIENTE">
+        <font>
+            <Font size="16" />
+        </font>
+    </Label>
+
+    <GridPane hgap="20" maxWidth="Infinity" vgap="10">
+
+        <!-- IZQUIERDA -->
+        <Label text="Nombre" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="Email" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <TextField fx:id="txtEmail" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Dirección" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <TextField fx:id="txtDireccion" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+        <!-- DERECHA -->
+        <Label text="DNI/CIF" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+        <TextField fx:id="txtDni" prefHeight="25.0" prefWidth="128.0" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+        <Label text="Teléfono" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+        <TextField fx:id="txtTelefono" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+         <columnConstraints>
+            <ColumnConstraints maxWidth="56.0" minWidth="55.0" prefWidth="56.0" />
+            <ColumnConstraints maxWidth="209.0" minWidth="154.0" prefWidth="204.0" />
+            <ColumnConstraints maxWidth="81.0" minWidth="45.0" prefWidth="51.0" />
+            <ColumnConstraints maxWidth="144.0" minWidth="84.0" prefWidth="84.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
+
+    </GridPane>
+</VBox>
+
+</VBox>
